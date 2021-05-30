@@ -1,4 +1,10 @@
-This page will show you how to compile LWDR with your project for an ARM Cortex-M microcontroller. The steps for other microcontrollers should be similar. 
+This page will show you how to compile LWDR with your project for an ARM Cortex-M microcontroller. The steps for other microcontrollers should be similar. This tutorial assumes you have some familiarity with DUB. 
+
+Before starting, here is some recommended reading:
+1. [DUB Getting Started](https://dub.pm/getting_started.html)
+2. [DUB Command Line Interface](https://dub.pm/commandline.html)
+3. [DUB JSON File Format](https://dub.pm/package-format-json)
+4. [LDC Wiki Page](https://wiki.dlang.org/LDC)
 
 ### Step 1
 Create a new dub project and add [LWDR](https://code.dlang.org/packages/lwdr) to it.
