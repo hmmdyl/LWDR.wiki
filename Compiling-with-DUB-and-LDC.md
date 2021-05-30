@@ -1,0 +1,41 @@
+This page will show you how to compile LWDR with your project for an ARM Cortex-M microcontroller. The steps for other microcontrollers should be similar. 
+
+### Step 1
+Create a new dub project and add [LWDR](https://code.dlang.org/packages/lwdr) to it.
+
+### Step 2 (DEBUG BUILD)
+Add the following `dflags` to your `dub.json` or `sdl`:
+```JSON
+"dflags": [
+    "-mtriple=arm-none-eabi",
+    "-mcpu=cortex-m4",
+    "-gc",
+    "-float-abi=hard",
+    "-O0",
+],
+```
+For an STM32F407, which is a Cortex-M4, we must have the `-mtriple=arm-none-eabi` to tell LDC that we are compiling for an ARM chip with no OS. `-mcpu=cortex-m4` tells LDC which exact CPU we are using. `-gc` forces LDC to compile your project (and LWDR) with debug symbols. `-float-abi=hard` notifies LDC that our CPU has hardware floating point support. `-O0` tells LDC not to optimise our code (for debugging).
+
+### Step 2 (RELEASE BUILD)
+Add the following `dflags` to your `dub.json` or `sdl`:
+```JSON
+"dflags": [
+    "-mtriple=arm-none-eabi",
+    "-mcpu=cortex-m4",
+    "-float-abi=hard",
+    "-O3",
+],
+```
+For an STM32F407, which is a Cortex-M4, we must have the `-mtriple=arm-none-eabi` to tell LDC that we are compiling for an ARM chip with no OS. `-mcpu=cortex-m4` tells LDC which exact CPU we are using.`-float-abi=hard` notifies LDC that our CPU has hardware floating point support. `-O3` tells LDC to optimise your code and LWDR.
+
+### Step 3
+Set your project as a static library. In your dub.json:
+```JSON
+"targetType": "staticLibrary"
+```
+
+### Step 4 (DEBUG BUILD)
+Compile with `dub build --build=debug --compiler=ldc2`. This should generate a `.a` or `.lib` file which you can link against.
+
+### Step 4 (RELEASE BUILD)
+Compile with `dub build --build=release --compiler=ldc2`. This should generate a `.a` or `.lib` file which you can link against.
