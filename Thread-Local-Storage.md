@@ -55,3 +55,8 @@ void* rtosbackend_getTLSPointerCurrThread(int index) {
 	return ptr;
 }
 ```
+
+# Compiler flags
+
+## LDC
+On LDC, the compiler flag `-fthread-model=local-exec` must be included to make TLS work.
