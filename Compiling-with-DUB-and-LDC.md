@@ -15,12 +15,14 @@ Add the following `dflags` to your `dub.json` or `sdl`:
 "dflags": [
     "-mtriple=arm-none-eabi",
     "-mcpu=cortex-m4",
-    "-gc",
+    "-g",
     "-float-abi=hard",
     "-O0",
 ],
 ```
-For an STM32F407, which is a Cortex-M4, we must have the `-mtriple=arm-none-eabi` to tell LDC that we are compiling for an ARM chip with no OS. `-mcpu=cortex-m4` tells LDC which exact CPU we are using. `-gc` forces LDC to compile your project (and LWDR) with debug symbols. `-float-abi=hard` notifies LDC that our CPU has hardware floating point support. `-O0` tells LDC not to optimise our code (for debugging).
+For an STM32F407, which is a Cortex-M4, we must have the `-mtriple=arm-none-eabi` to tell LDC that we are compiling for an ARM chip with no OS. `-mcpu=cortex-m4` tells LDC which exact CPU we are using. `-g` forces LDC to compile your project (and LWDR) with debug symbols. If your debugger does not support D, you may need to use `-gc` instead, but the debugging capability will be less advanced. `-float-abi=hard` notifies LDC that our CPU has hardware floating point support. `-O0` tells LDC not to optimise our code (for debugging).
+
+Note: `-g` full debugging capabilities are confirmed working on the GDB debugger.
 
 ### Step 2 (RELEASE BUILD)
 Add the following `dflags` to your `dub.json` or `sdl`:
