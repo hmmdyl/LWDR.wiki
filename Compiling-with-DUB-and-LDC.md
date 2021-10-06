@@ -18,9 +18,10 @@ Add the following `dflags` to your `dub.json` or `sdl`:
     "-g",
     "-float-abi=hard",
     "-O0",
+    "-fthread-model=local-exec"
 ],
 ```
-For an STM32F407, which is a Cortex-M4, we must have the `-mtriple=arm-none-eabi` to tell LDC that we are compiling for an ARM chip with no OS. `-mcpu=cortex-m4` tells LDC which exact CPU we are using. `-g` forces LDC to compile your project (and LWDR) with debug symbols. If your debugger does not support D, you may need to use `-gc` instead, but the debugging capability will be less advanced. `-float-abi=hard` notifies LDC that our CPU has hardware floating point support. `-O0` tells LDC not to optimise our code (for debugging).
+For an STM32F407, which is a Cortex-M4, we must have the `-mtriple=arm-none-eabi` to tell LDC that we are compiling for an ARM chip with no OS. `-mcpu=cortex-m4` tells LDC which exact CPU we are using. `-g` forces LDC to compile your project (and LWDR) with debug symbols. If your debugger does not support D, you may need to use `-gc` instead, but the debugging capability will be less advanced. `-float-abi=hard` notifies LDC that our CPU has hardware floating point support. `-O0` tells LDC not to optimise our code (for debugging). If you are using TLS variables, you must include the `-fthread-model=local-exec` flag so that LDC outputs TLS code that LWDR can work with.
 
 Note: `-g` full debugging capabilities are confirmed working on the GDB debugger.
 
@@ -32,9 +33,10 @@ Add the following `dflags` to your `dub.json` or `sdl`:
     "-mcpu=cortex-m4",
     "-float-abi=hard",
     "-O3",
+    "-fthread-model=local-exec"
 ],
 ```
-For an STM32F407, which is a Cortex-M4, we must have the `-mtriple=arm-none-eabi` to tell LDC that we are compiling for an ARM chip with no OS. `-mcpu=cortex-m4` tells LDC which exact CPU we are using.`-float-abi=hard` notifies LDC that our CPU has hardware floating point support. `-O3` tells LDC to optimise your code and LWDR.
+For an STM32F407, which is a Cortex-M4, we must have the `-mtriple=arm-none-eabi` to tell LDC that we are compiling for an ARM chip with no OS. `-mcpu=cortex-m4` tells LDC which exact CPU we are using.`-float-abi=hard` notifies LDC that our CPU has hardware floating point support. `-O3` tells LDC to optimise your code and LWDR. If you are using TLS variables, you must include the `-fthread-model=local-exec` flag so that LDC outputs TLS code that LWDR can work with.
 
 ### Step 3
 Set your project as a static library. In your dub.json:
