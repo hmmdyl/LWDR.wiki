@@ -1,3 +1,9 @@
+Before starting, here is some recommended reading:
+
+1. [Thread Local Storage at Dlang Tour](https://tour.dlang.org/tour/en/multithreading/thread-local-storage)
+2. [Performance of TLS Variables](https://dlang.org/articles/migrate-to-shared.html#performance)
+3. [Thread Local Storage on FreeRTOS](https://www.freertos.org/thread-local-storage-pointers.html)
+
 # How does it work?
 
 Un`share`d global variables are thread-local by default in D. This requires runtime support, whose implementation can be found in `rt.tls`. LWDR piggybacks off the RTOS' implementation, rather than rolling its own, for portability reasons. 
@@ -26,6 +32,14 @@ As mentioned above, the linker script must allow accept D's TLS block (`.tdata`,
   _tbss_size = SIZEOF(.tbss);
 ```
 Note: LWDR does expect `_tdata`, `_tdata_size`, `_tbss` and `_tbss_size` to be implemented as it is referenced in LWDR.
+
+# Which hooks must be implemented?
+
+## `rtosbackend_setTLSPointerCurrThread(void* ptr, int index)`
+This is used to tell the thread implementation to store `ptr` in its thread control block (TCB) at position `index` for the current thread. For example, on FreeRTOS it would point to `vTaskSetThreadLocalStoragePointer`. 
+
+## `rtosbackend_getTLSPointerCurrThread(int index)`
+This gets a pointer at position `index` from the current thread's thread control block (TCB).
 
 # Register clobbering on ARM EABI.
 
